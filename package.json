@@ -1,0 +1,19 @@
+{
+  "name": "playwright-two-store-framework",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:sauce": "playwright test tests/saucedemo",
+    "test:rahul": "playwright test tests/rahulshetty",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^22.0.0",
+    "dotenv": "^16.6.1",
+    "typescript": "^5.7.2"
+  }
+}
