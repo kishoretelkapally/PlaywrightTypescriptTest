@@ -52,8 +52,8 @@ npm run report
 
 The project includes pipelines for [GitHub Actions](.github/workflows/playwright.yml) and Jenkins (`Jenkinsfile`). Both install the Chromium browser, run the full test suite, and retain Playwright reports.
 
-- **GitHub Actions:** Runs on pushes, pull requests, and manual dispatch. Add repository Actions secrets named `RAHUL_EMAIL` and `RAHUL_PASSWORD` for the Rahul Shetty Academy account. SauceDemo uses its documented public practice credentials.
-- **Jenkins:** Use a Linux agent with Docker Pipeline support. Add a Jenkins username/password credential with ID `rahul-test-account`, containing the Rahul account email and password. SauceDemo uses its documented public practice credentials.
+- **GitHub Actions:** Runs on pushes, pull requests, and manual dispatch. Add repository Actions secrets named `RAHUL_EMAIL`, `RAHUL_PASSWORD`, `SAUCEDEMO_USERNAME`, and `SAUCEDEMO_PASSWORD`. Keep the account values in Actions secrets, not in the repository.
+- **Jenkins:** Use a Linux agent with Docker Pipeline support. Add username/password credentials with IDs `rahul-test-account` and `sauce-demo-test-account`, containing the respective test account credentials.
 
 The Rahul Shetty Academy tests require a valid account; configure these credentials before running the pipelines.
 
@@ -72,7 +72,7 @@ Both tests execute:
 
 ## Important notes
 
-- SauceDemo uses its documented public practice credentials: `standard_user` / `secret_sauce`.
+- Supply SauceDemo credentials through a local `.env` file or CI secret store; do not check them into Git.
 - Rahul Shetty Academy requires a valid account. Do not commit credentials; keep them in `.env`.
 - The two sites have different checkout journeys. SauceDemo asks for first name, last name and postal code. The Rahul Shetty Academy client app commonly asks for a country during checkout and then a place-order action.
 - These are starter selectors based on the commonly used practice-app UI. Training sites can change their markup. If a locator fails, inspect the live DOM and update only the relevant Page Object.

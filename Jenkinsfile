@@ -11,11 +11,6 @@ pipeline {
     timeout(time: 30, unit: 'MINUTES')
   }
 
-  environment {
-    SAUCEDEMO_USERNAME = 'standard_user'
-    SAUCEDEMO_PASSWORD = 'secret_sauce'
-  }
-
   stages {
     stage('Install dependencies') {
       steps {
@@ -30,6 +25,11 @@ pipeline {
             credentialsId: 'rahul-test-account',
             usernameVariable: 'RAHUL_EMAIL',
             passwordVariable: 'RAHUL_PASSWORD'
+          ),
+          usernamePassword(
+            credentialsId: 'sauce-demo-test-account',
+            usernameVariable: 'SAUCEDEMO_USERNAME',
+            passwordVariable: 'SAUCEDEMO_PASSWORD'
           )
         ]) {
           sh 'npm test'
